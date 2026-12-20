@@ -1,5 +1,5 @@
 /* Zmienne i reset */
-:root {
+:root { /* Zmienne css */
   --color-primary: #1a56db;
   --color-primary-dark: #0f2b48;
   --color-bg-light: #f0f6ff;
@@ -14,7 +14,7 @@
 }
 
 *, *::before, *::after {
-  box-sizing: border-box;
+  box-sizing: border-box; /* sprawia, że element width: 300px ma zawsze równo 300, a nie np. 300 + ramka */
   margin: 0;
   padding: 0;
 }
@@ -40,9 +40,9 @@ a {
 /* Kontener */
 .container {
   width: 100%;
-  max-width: var(--container-width);
+  max-width: var(--container-width); /* użycie zmiennej zdefiniowanej powyżej */
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 20px; /* żeby tekst nie dotykał krawędzi */
 }
 
 /* Nawigacja */
@@ -81,6 +81,7 @@ a {
 
 .nav-list {
   display: flex;
+  align-items: center;
   list-style: none;
   gap: 28px;
 }
@@ -95,40 +96,21 @@ a {
   color: var(--color-primary);
 }
 
-.nav-toggle {
-  display: none;
-  background: none;
-  border: none;
+.theme-toggle {
+  background-color: var(--color-bg-light);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  padding: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.hamburger {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-primary-dark);
-  position: relative;
-  transition: background-color 0.2s ease;
-}
-
-.hamburger::before,
-.hamburger::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-primary-dark);
-  transition: transform 0.2s ease;
-}
-
-.hamburger::before {
-  top: -7px;
-}
-
-.hamburger::after {
-  bottom: -7px;
+.theme-toggle:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
 }
 
 /* Sekcja Hero */
@@ -226,7 +208,7 @@ a {
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr); /* tworzy 3 kolumny */
   gap: 28px;
 }
 
@@ -256,7 +238,7 @@ a {
 .pillar-card p {
   color: var(--color-text-muted);
   margin-bottom: 24px;
-  flex-grow: 1;
+  flex-grow: 1; /* dzięki temu przycisk 'Dowiedz się więcej' są w jednej linii nawet jeżeli dany opis byłby dłuższy */
 }
 
 /* Kontakt */
@@ -306,47 +288,39 @@ a {
   opacity: 0.9;
 }
 
-/* Responsywność w zależności od ekranu */
-@media (max-width: 860px) {
-  .pillars-grid {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  .contact-card {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: 2rem;
-  }
+/* Tryb ciemny */
+body.dark-mode { /* dodawana i usuwana przez JS */
+  --color-bg-light: #1e293b;
+  --color-bg-card: #0f172a;
+  --color-text: #e2e8f0;
+  --color-text-muted: #cbd5e1;
+  --color-border: #334155;
+  background-color: #0f172a;
 }
 
-@media (max-width: 680px) {
-  .nav-toggle {
-    display: block;
-  }
+body.dark-mode .header,
+body.dark-mode .contact {
+  background-color: #0f172a;
+}
 
-  .nav-menu {
-    position: absolute;
-    top: 72px;
-    left: 0;
-    width: 100%;
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--color-border);
-    display: none;
-    box-shadow: 0 4px 12px rgba(15, 43, 72, 0.1);
-  }
+body.dark-mode .logo,
+body.dark-mode .nav-link,
+body.dark-mode .theme-toggle,
+body.dark-mode .section-title,
+body.dark-mode .pillar-card h3,
+body.dark-mode .contact-info strong {
+  color: #f1f5f9;
+}
 
-  .nav-menu.active {
-    display: block;
-  }
+body.dark-mode .nav-link:hover,
+body.dark-mode .contact-info a {
+  color: #60a5fa;
+}
 
-  .nav-list {
-    flex-direction: column;
-    padding: 16px 20px;
-    gap: 16px;
-  }
+body.dark-mode .btn-card {
+  color: #93c5fd;
+}
+
+body.dark-mode .btn-card:hover {
+  color: #ffffff;
 }
