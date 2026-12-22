@@ -14,7 +14,7 @@
 }
 
 *, *::before, *::after {
-  box-sizing: border-box; /* sprawia, że element width: 300px ma zawsze równo 300, a nie np. 300 + ramka */
+  box-sizing: border-box; /* sprawia, że padding i border  element width: 300px ma zawsze równo 300, a nie np. 300 + ramka. Padding - odstęp między treścią, a jego ramką, border - odstęp między padding, a margin */
   margin: 0;
   padding: 0;
 }
@@ -56,7 +56,7 @@ a {
 }
 
 .nav-container {
-  display: flex;
+  display: flex; /* rozmieszcza elementy w jednej osi. Flexbox jest jednowymiarowy */
   align-items: center;
   justify-content: space-between;
   height: 72px;
